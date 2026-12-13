@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.test-dist/
+scripts/generate_assets.py
+*.vsix
+*.sarif
+.DS_Store
+Thumbs.db

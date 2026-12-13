@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.1.0] - 2026-12-13
+
+### Added
+- **Zero-Dependency Node 20+ CLI (`bin/webin-agent-rules-guard.mjs`):**
+  - Run instantly anywhere via `npx github:webinstudio-plugins/webin-agent-rules-guard .` with zero runtime dependencies.
+  - Full parity across all 8 deterministic security & FinOps rules (`ARG-001` – `ARG-008`) and all supported agent instruction files (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `.cursor/rules/*.mdc`, `SKILL.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.windsurfrules`, `.clinerules`, `.agents/**/*.md`).
+  - `--fix`: Safely strips invisible BiDi / zero-width / mid-file BOM / Unicode Tag (`U+E0000..U+E007F`) stealth backdoors (preserving legitimate offset-0 UTF-8 BOM) and replaces hardcoded secrets with `${ENV_VAR}` placeholders.
+  - `--sarif <path>`: Exports standards-compliant **SARIF 2.1.0** with all 8 rule definitions, CWE tags, and 1-based line/column regions for GitHub Code Scanning.
+  - `--json`, `--markdown`, `--fail-on <critical|high|medium|low|none>`, `--github-output`, `--help`, and `--version`.
+- **Reusable Composite GitHub Action (`action.yml`):**
+  - Drop-in CI security gate via `uses: webinstudio-plugins/webin-agent-rules-guard@v1` with inputs `path`, `fail-on`, `sarif-file`, `fix` and outputs `findings-count`, `critical-count`, `high-count`, `total-tokens`, `sarif-path`.
+  - Ready-to-use GitHub Code Scanning workflow template in `examples/agent-rules-guard-workflow.yml`.
+- **Portable Cursor / Claude / Agent Skill (`skills/agent-rules-audit/SKILL.md`):**
+  - Drop-in skill guiding coding agents to audit and harden workspace rule files before merge.
+- **Comprehensive CLI Test Suite (`test/cli.test.mjs`):**
+  - End-to-end verification of all 8 rules, `--fix` Unicode & secret remediation, SARIF 2.1.0 schema, `--fail-on` exit codes, GitHub Action outputs, and clean repository self-audit.
+
 ## [1.0.0] - 2026-12-13
 
 ### Added

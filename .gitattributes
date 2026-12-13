@@ -1,0 +1,3 @@
+* text=auto
+bin/*.mjs text eol=lf
+action.yml text eol=lf

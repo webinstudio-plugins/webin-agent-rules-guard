@@ -1,0 +1,63 @@
+name: 'Webin AgentRules Guard'
+author: 'Webin Studio'
+description: 'Zero-dependency static security linter & LLM token budget guard for AGENTS.md, CLAUDE.md, .cursorrules, SKILL.md, GEMINI.md & Copilot instructions. Blocks Trojan Source BiDi backdoors, prompt injection, exfiltration & secret leaks.'
+
+branding:
+  icon: 'shield'
+  color: 'purple'
+
+inputs:
+  path:
+    description: 'Directory or agent instruction file path to scan'
+    required: false
+    default: '.'
+  fail-on:
+    description: 'Fail the check when findings meet or exceed this severity (critical, high, medium, low, none)'
+    required: false
+    default: 'high'
+  sarif-file:
+    description: 'File path to write SARIF 2.1.0 alerts for GitHub Code Scanning (leave empty to skip)'
+    required: false
+    default: 'agent-rules-guard.sarif'
+  fix:
+    description: 'Automatically strip invisible BiDi/zero-width/Tag Unicode (ARG-001) and redact hardcoded secrets to ${ENV_VAR} (ARG-004)'
+    required: false
+    default: 'false'
+
+outputs:
+  findings-count:
+    description: 'Total number of security and FinOps findings detected'
+    value: ${{ steps.scan.outputs.findings-count }}
+  critical-count:
+    description: 'Number of critical-severity findings detected'
+    value: ${{ steps.scan.outputs.critical-count }}
+  high-count:
+    description: 'Number of high-severity findings detected'
+    value: ${{ steps.scan.outputs.high-count }}
+  total-tokens:
+    description: 'Estimated always-loaded LLM context tokens per turn across all scanned rule files'
+    value: ${{ steps.scan.outputs.total-tokens }}
+  sarif-path:
+    description: 'Path to the generated SARIF 2.1.0 report file (empty if sarif-file was omitted)'
+    value: ${{ steps.scan.outputs.sarif-path }}
+
+runs:
+  using: 'composite'
+  steps:
+    - id: scan
+      name: Run Webin AgentRules Guard
+      shell: bash
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_SARIF_FILE: ${{ inputs.sarif-file }}
+        INPUT_FIX: ${{ inputs.fix }}
+      run: |
+        ARGS=("${INPUT_PATH:-.}" "--fail-on" "${INPUT_FAIL_ON:-high}" "--github-output")
+        if [ -n "${INPUT_SARIF_FILE}" ]; then
+          ARGS+=("--sarif" "${INPUT_SARIF_FILE}")
+        fi
+        if [ "${INPUT_FIX}" = "true" ]; then
+          ARGS+=("--fix")
+        fi
+        node "${{ github.action_path }}/bin/webin-agent-rules-guard.mjs" "${ARGS[@]}"

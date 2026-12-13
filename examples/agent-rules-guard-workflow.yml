@@ -1,0 +1,46 @@
+name: AgentRules Guard Security & Token Audit
+
+on:
+  pull_request:
+    paths:
+      - '**/AGENTS.md'
+      - '**/CLAUDE.md'
+      - '**/SKILL.md'
+      - '**/GEMINI.md'
+      - '**/.cursorrules'
+      - '**/.windsurfrules'
+      - '**/.clinerules'
+      - '**/.cursor/rules/**'
+      - '.github/copilot-instructions.md'
+      - '**/.agents/**/*.md'
+      - '.github/workflows/agent-rules-guard.yml'
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  agent-rules-guard:
+    name: Webin AgentRules Guard Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Webin AgentRules Guard
+        id: agent_rules_guard
+        uses: webinstudio-plugins/webin-agent-rules-guard@v1
+        with:
+          path: '.'
+          fail-on: 'high'
+          sarif-file: 'agent-rules-guard.sarif'
+          fix: 'false'
+
+      - name: Upload SARIF to GitHub Code Scanning
+        if: always() && hashFiles('agent-rules-guard.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: 'agent-rules-guard.sarif'
+          category: 'webin-agent-rules-guard'

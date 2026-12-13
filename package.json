@@ -1,0 +1,203 @@
+{
+  "name": "webin-agent-rules-guard",
+  "displayName": "AgentRules Guard — AGENTS.md, CLAUDE.md & .cursorrules Security",
+  "description": "100% local static security linter & token budget FinOps guard for AGENTS.md, CLAUDE.md, SKILL.md, GEMINI.md, .cursorrules & Copilot instructions. Blocks Trojan Source BiDi backdoors, prompt injection, secret leaks & context bloat.",
+  "version": "1.1.0",
+  "publisher": "webin-studio",
+  "license": "MIT",
+  "author": {
+    "name": "Webin Studio",
+    "email": "support@webinstudio.co.kr",
+    "url": "https://webinstudio-plugins.github.io/webin-studio-products/#agent-rules-guard"
+  },
+  "homepage": "https://webinstudio-plugins.github.io/webin-studio-products/#agent-rules-guard",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/webinstudio-plugins/webin-agent-rules-guard"
+  },
+  "bugs": {
+    "url": "https://github.com/webinstudio-plugins/webin-agent-rules-guard/issues",
+    "email": "support@webinstudio.co.kr"
+  },
+  "bin": {
+    "webin-agent-rules-guard": "./bin/webin-agent-rules-guard.mjs"
+  },
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#0B1120",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.85.0",
+    "node": ">=20.0.0"
+  },
+  "categories": [
+    "Linters",
+    "AI",
+    "Other"
+  ],
+  "keywords": [
+    "agents.md",
+    "claude.md",
+    "cursorrules",
+    "skill.md",
+    "gemini.md",
+    "prompt injection",
+    "trojan source",
+    "ai security",
+    "secret scanner",
+    "token budget",
+    "finops",
+    "sarif",
+    "copilot-instructions",
+    "windsurfrules",
+    "clinerules"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "workspaceContains:**/AGENTS.md",
+    "workspaceContains:**/CLAUDE.md",
+    "workspaceContains:**/SKILL.md",
+    "workspaceContains:**/GEMINI.md",
+    "workspaceContains:**/.cursorrules",
+    "workspaceContains:**/.windsurfrules",
+    "workspaceContains:**/.clinerules",
+    "workspaceContains:**/.cursor/rules/*.mdc",
+    "workspaceContains:**/.github/copilot-instructions.md",
+    "workspaceContains:**/.agents/**/*.md"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "webinAgentRulesGuard",
+          "title": "AgentRules Guard",
+          "icon": "media/activity-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "webinAgentRulesGuard": [
+        {
+          "id": "webinAgentRulesGuardView",
+          "name": "Rule Security & Token Budget"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "webinAgentRulesGuard.auditWorkspace",
+        "title": "AgentRules Guard: Audit Workspace",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "webinAgentRulesGuard.openDashboard",
+        "title": "AgentRules Guard: Open Token & Cost Dashboard",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "webinAgentRulesGuard.exportSarif",
+        "title": "AgentRules Guard: Export SARIF 2.1.0 Report (Pro)",
+        "icon": "$(export)"
+      },
+      {
+        "command": "webinAgentRulesGuard.manageLicense",
+        "title": "AgentRules Guard: Activate / Manage Pro License",
+        "icon": "$(key)"
+      },
+      {
+        "command": "webinAgentRulesGuard.upgradeToPro",
+        "title": "AgentRules Guard: Unlock Lifetime Pro ($29)",
+        "icon": "$(rocket)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "webinAgentRulesGuard.auditWorkspace",
+          "when": "view == webinAgentRulesGuardView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "webinAgentRulesGuard.openDashboard",
+          "when": "view == webinAgentRulesGuardView",
+          "group": "navigation@2"
+        },
+        {
+          "command": "webinAgentRulesGuard.exportSarif",
+          "when": "view == webinAgentRulesGuardView",
+          "group": "navigation@3"
+        },
+        {
+          "command": "webinAgentRulesGuard.manageLicense",
+          "when": "view == webinAgentRulesGuardView",
+          "group": "navigation@4"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AgentRules Guard",
+      "properties": {
+        "webinAgentRulesGuard.defaultModel": {
+          "type": "string",
+          "default": "claude-sonnet-4.5",
+          "enum": [
+            "claude-sonnet-4.5",
+            "claude-opus-4.5",
+            "gpt-5",
+            "gemini-2.5-pro"
+          ],
+          "description": "Default LLM model used for the Status Bar token budget estimate."
+        },
+        "webinAgentRulesGuard.turnsPerDay": {
+          "type": "number",
+          "default": 60,
+          "minimum": 1,
+          "description": "Estimated AI coding turns per developer per workday for monthly context cost projections."
+        },
+        "webinAgentRulesGuard.teamSize": {
+          "type": "number",
+          "default": 1,
+          "minimum": 1,
+          "description": "Number of developers loading these workspace instruction files."
+        },
+        "webinAgentRulesGuard.fileTokenThreshold": {
+          "type": "number",
+          "default": 3000,
+          "minimum": 250,
+          "description": "Flag ARG-008 warning when a single always-loaded rule file exceeds this token count."
+        },
+        "webinAgentRulesGuard.workspaceTokenThreshold": {
+          "type": "number",
+          "default": 8000,
+          "minimum": 500,
+          "description": "Flag ARG-008 warning when total always-loaded workspace rule tokens exceed this threshold."
+        },
+        "webinAgentRulesGuard.checkoutUrl": {
+          "type": "string",
+          "default": "https://buy.polar.sh/polar_cl_OBsPMwzGGaSoEtEifBAFsbfSSKu5Pm7IHC9CD3zvTx2",
+          "description": "Polar.sh checkout URL for unlocking AgentRules Guard Lifetime Pro ($29 one-time)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "compile": "npm run typecheck && npm run build",
+    "watch": "node scripts/build.mjs --watch",
+    "scan": "node bin/webin-agent-rules-guard.mjs",
+    "test:ext": "npm run compile && node tests/verify_all.mjs",
+    "test:cli": "node test/cli.test.mjs",
+    "test": "npm run test:ext && npm run test:cli",
+    "vscode:prepublish": "npm run compile",
+    "package": "npx --yes @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2"
+  }
+}
