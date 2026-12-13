@@ -1,5 +1,8 @@
 # 🛡️ Webin AgentRules Guard — AGENTS.md, CLAUDE.md, .cursorrules & SKILL.md Security & Token Linter
 
+> **Try Instantly in Browser (0 bytes uploaded):** [Free 100% Browser-Local AI Config Security & Token Scanner](https://webinstudio-plugins.github.io/webin-studio-products/scanner.html)  
+> **Save 44% (Best Value):** [Complete 3-in-1 AI Security Suite Lifetime Bundle (\ once — unlocks MCP Guard + AgentRules Guard + AI Ignore Guard)](https://buy.polar.sh/polar_cl_wFPg8AlTCi75rNNyMqmluSwyBOwpLeiTmMN6o0oCPlp)
+
 [![VS Code / Cursor](https://img.shields.io/badge/VS%20Code%20%2F%20Cursor-Marketplace-007ACC?logo=visualstudiocode&logoColor=white)](https://marketplace.visualstudio.com/items?itemName=webin-studio.webin-agent-rules-guard)
 [![GitHub Action](https://img.shields.io/badge/GitHub%20Action-%40v1%20Zero--Dep%20Node%2020-2088FF?logo=githubactions&logoColor=white)](#3-reusable-github-action-ci-gate--sarif-210)
 [![Zero Dependencies](https://img.shields.io/badge/CLI%20Dependencies-0-10B981)](#2-zero-dependency-cli-npx)
