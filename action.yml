@@ -1,6 +1,6 @@
 name: 'Webin AgentRules Guard'
 author: 'Webin Studio'
-description: 'Zero-dependency static security linter & LLM token budget guard for AGENTS.md, CLAUDE.md, .cursorrules, SKILL.md, GEMINI.md & Copilot instructions. Blocks Trojan Source BiDi backdoors, prompt injection, exfiltration & secret leaks.'
+description: 'Zero-dep security linter & token guard for AGENTS.md, CLAUDE.md & .cursorrules (Unicode backdoors & prompt injection).'
 
 branding:
   icon: 'shield'
